@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORE | لوحة مراجعة الطلبات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-obsidian: #060913;
+            --surface-glass: rgba(15, 23, 42, 0.62);
+            --surface-glass-strong: rgba(10, 15, 30, 0.82);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glass-hover: rgba(56, 189, 248, 0.35);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --cyan: #22d3ee;
+            --blue: #3b82f6;
+            --emerald: #10b981;
+            --rose: #f43f5e;
+            --amber: #f59e0b;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--bg-obsidian);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* خلفية شبكية هندسية دقيقة */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 20%, #000 35%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* إضاءات محيطية */
+        .ambient-lights {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(115px);
+            opacity: 0.35;
+        }
+
+        .orb-1 {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.55) 0%, transparent 70%);
+            top: -160px;
+            right: -120px;
+        }
+
+        .orb-2 {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.45) 0%, transparent 70%);
+            bottom: -180px;
+            left: -140px;
+        }
+
+        .orb-3 {
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, transparent 70%);
+            top: 40%;
+            left: 30%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px 16px 64px;
+        }
+
+        /* تأثير Liquid Glass */
+        .glass-card {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, var(--surface-glass) 55%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* الترويسة */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-emblem {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(34, 211, 238, 0.16), rgba(59, 130, 246, 0.16));
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 28px -6px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-emblem svg {
+            width: 34px;
+            height: 34px;
+            color: #67e8f9;
+        }
+
+        .header-title {
+            font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            background: linear-gradient(90deg, #e0f2fe 0%, #ffffff 55%, #7dd3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* الأزرار العامة */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-glass);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .btn-refresh {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(59, 130, 246, 0.2));
+            border-color: rgba(56, 189, 248, 0.35);
+            color: #e0f2fe;
+        }
+
+        .btn-refresh:hover:not(:disabled) {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(59, 130, 246, 0.32));
+            border-color: rgba(56, 189, 248, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .btn-refresh:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .spin {
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* تنبيه الخطأ */
+        .alert-banner {
+            display: none;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            border-radius: var(--radius-md);
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            backdrop-filter: blur(12px);
+            color: #fecdd3;
+        }
+
+        .alert-banner.visible {
+            display: flex;
+        }
+
+        .alert-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .alert-content svg {
+            width: 22px;
+            height: 22px;
+            color: #fb7185;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #ffe4e6;
+            margin-bottom: 2px;
+        }
+
+        .alert-desc {
+            font-size: 0.85rem;
+            color: #fecdd3;
+            opacity: 0.9;
+        }
+
+        .btn-retry {
+            background: rgba(244, 63, 94, 0.22);
+            border-color: rgba(244, 63, 94, 0.45);
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-retry:hover {
+            background: rgba(244, 63, 94, 0.38);
+        }
+
+        /* كروت المؤشرات (KPIs) */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .kpi-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kpi-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .kpi-total .kpi-value { color: #e0f2fe; }
+        .kpi-total .kpi-icon { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); }
+
+        .kpi-accepted .kpi-value { color: #6ee7b7; }
+        .kpi-accepted .kpi-icon { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+
+        .kpi-rejected .kpi-value { color: #fda4af; }
+        .kpi-rejected .kpi-icon { background: rgba(244, 63, 94, 0.12); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.25); }
+
+        .kpi-pending .kpi-value { color: #fcd34d; }
+        .kpi-pending .kpi-icon { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+
+        /* شريط البحث والفلترة */
+        .controls-bar {
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input,
+        .year-select {
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: rgba(6, 9, 19, 0.65);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input {
+            padding-right: 42px;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus,
+        .year-select:focus {
+            outline: none;
+            border-color: rgba(34, 211, 238, 0.6);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+        }
+
+        .year-select-wrap {
+            min-width: 155px;
+        }
+
+        .year-select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .status-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-glass);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+        }
+
+        .pill.active {
+            background: rgba(34, 211, 238, 0.16);
+            border-color: rgba(34, 211, 238, 0.55);
+            color: #a5f3fc;
+            box-shadow: 0 0 18px -6px rgba(34, 211, 238, 0.5);
+        }
+
+        /* شبكة كروت المتقدمين */
+        .applicants-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .applicant-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .applicant-card:hover {
+            border-color: var(--border-glass-hover);
+            transform: translateY(-2px);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .applicant-name {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .ref-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 2px 10px;
+            border-radius: 999px;
+            direction: ltr;
+        }
+
+        .status-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-accepted {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+
+        .status-rejected {
+            background: rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            color: #fda4af;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fcd34d;
+        }
+
+        /* شارات البيانات (Meta) */
+        .meta-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            background: rgba(6, 9, 19, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .meta-chip svg {
+            width: 14px;
+            height: 14px;
+            color: #38bdf8;
+            flex-shrink: 0;
+        }
+
+        /* أقسام النص (الخبرات والدافع) */
+        .info-block {
+            background: rgba(6, 9, 19, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.055);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+        }
+
+        .info-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #93c5fd;
+            margin-bottom: 6px;
+        }
+
+        .exp-tag {
+            font-size: 0.74rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .exp-yes {
+            background: rgba(16, 185, 129, 0.14);
+            color: #6ee7b7;
+        }
+
+        .exp-no {
+            background: rgba(148, 163, 184, 0.14);
+            color: #cbd5e1;
+        }
+
+        .info-text {
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.65;
+        }
+
+        /* شريط الإجراءات أسفل الكارت */
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .card-actions .btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 9px 12px;
+            font-size: 0.86rem;
+        }
+
+        .btn-accept {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+        }
+
+        .btn-accept:hover {
+            background: rgba(16, 185, 129, 0.28);
+            border-color: rgba(16, 185, 129, 0.65);
+            color: #fff;
+        }
+
+        .btn-reject {
+            background: rgba(244, 63, 94, 0.14);
+            border-color: rgba(244, 63, 94, 0.35);
+            color: #fda4af;
+        }
+
+        .btn-reject:hover {
+            background: rgba(244, 63, 94, 0.28);
+            border-color: rgba(244, 63, 94, 0.65);
+            color: #fff;
+        }
+
+        .btn-whatsapp {
+            background: rgba(34, 197, 94, 0.14);
+            border-color: rgba(34, 197, 94, 0.35);
+            color: #86efac;
+        }
+
+        .btn-whatsapp:hover {
+            background: rgba(34, 197, 94, 0.28);
+            border-color: rgba(34, 197, 94, 0.65);
+            color: #fff;
+        }
+
+        /* حالة الفراغ */
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 56px 24px;
+            text-align: center;
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .empty-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 6px;
+        }
+
+        .empty-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Skeleton Loading */
+        .skeleton-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .skel {
+            border-radius: 8px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--surface-glass-strong);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #f8fafc;
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.28s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast svg {
+            width: 18px;
+            height: 18px;
+            color: var(--cyan);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .applicants-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 16px;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .kpi-card {
+                padding: 14px;
+            }
+            .kpi-value {
+                font-size: 1.55rem;
+            }
+            .kpi-icon {
+                width: 38px;
+                height: 38px;
+            }
+            .controls-bar {
+                padding: 14px;
+            }
+            .year-select-wrap {
+                width: 100%;
+            }
+            .card-actions .btn {
+                min-width: calc(50% - 5px);
+            }
+            .btn-whatsapp {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="ambient-lights">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- 1. الترويسة -->
+        <header class="glass-card header">
+            <div class="brand-group">
+                <div class="brand-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="32,6 54,19 54,45 32,58 10,45 10,19" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" opacity="0.9"/>
+                        <polygon points="32,17 45,24.5 45,39.5 32,47 19,39.5 19,24.5" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="32" cy="32" r="5" fill="#22d3ee"/>
+                        <line x1="32" y1="6" x2="32" y2="17" stroke="currentColor" stroke-width="1.6" opacity="0.6"/>
+                        <line x1="54" y1="45" x2="45" y2="39.5" stroke="currentColor" stroke-width="1.6" opacity="0.6"/>
+                        <line x1="10" y1="45" x2="19" y2="39.5" stroke="currentColor" stroke-width="1.6" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="header-title">لوحة مراجعة طلبات أسرة CORE</h1>
+                    <p class="header-subtitle">كلية الهندسة - جامعة المنوفية</p>
+                </div>
+            </div>
+
+            <button id="refreshBtn" class="btn btn-refresh" type="button">
+                <svg id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                    <polyline points="21 3 21 9 15 9"></polyline>
+                </svg>
+                <span>تحديث البيانات</span>
+            </button>
+        </header>
+
+        <!-- تنبيه الخطأ في جلب البيانات -->
+        <div id="errorBanner" class="alert-banner" role="alert">
+            <div class="alert-content">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <div>
+                    <div class="alert-title">تعذر جلب البيانات من Google Sheets</div>
+                    <div id="errorMessage" class="alert-desc">
+                        تأكد من إضافة دالة doGet داخل Google Apps Script وعمل Deploy جديد (New deployment) بصلاحية Anyone، ثم اضغط إعادة المحاولة.
+                    </div>
+                </div>
+            </div>
+            <button id="retryBtn" class="btn btn-retry" type="button">إعادة المحاولة</button>
+        </div>
+
+        <!-- 2. كروت الإحصائيات (KPI Summary Cards) -->
+        <section class="kpi-grid" aria-label="إحصائيات الطلبات">
+            <div class="glass-card kpi-card kpi-total">
+                <div>
+                    <div class="kpi-label">إجمالي المتقدمين</div>
+                    <div id="kpiTotal" class="kpi-value">0</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="glass-card kpi-card kpi-accepted">
+                <div>
+                    <div class="kpi-label">مقبول</div>
+                    <div id="kpiAccepted" class="kpi-value">0</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="glass-card kpi-card kpi-rejected">
+                <div>
+                    <div class="kpi-label">مرفوض</div>
+                    <div id="kpiRejected" class="kpi-value">0</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="glass-card kpi-card kpi-pending">
+                <div>
+                    <div class="kpi-label">قيد المراجعة</div>
+                    <div id="kpiPending" class="kpi-value">0</div>
+                </div>
+                <div class="kpi-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. شريط البحث والفلترة -->
+        <section class="glass-card controls-bar" aria-label="البحث والتصفية">
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="searchInput" class="search-input" type="search" placeholder="ابحث بالاسم، رقم الهاتف، البريد، القسم، أو الرقم المرجعي...">
+            </div>
+
+            <div class="year-select-wrap">
+                <select id="yearFilter" class="year-select" aria-label="تصفية حسب الفرقة">
+                    <option value="all">كل الفرق</option>
+                    <option value="إعدادي">إعدادي</option>
+                    <option value="أولى">أولى</option>
+                    <option value="ثانية">ثانية</option>
+                    <option value="ثالثة">ثالثة</option>
+                    <option value="رابعة">رابعة</option>
+                </select>
+            </div>
+
+            <div class="status-pills" role="group" aria-label="تصفية حسب الحالة">
+                <button type="button" class="pill active" data-status="all">الكل</button>
+                <button type="button" class="pill" data-status="قيد المراجعة">قيد المراجعة</button>
+                <button type="button" class="pill" data-status="مقبول">مقبول</button>
+                <button type="button" class="pill" data-status="مرفوض">مرفوض</button>
+            </div>
+        </section>
+
+        <!-- 4. شبكة كروت المتقدمين -->
+        <section id="applicantsGrid" class="applicants-grid" aria-live="polite"></section>
+    </div>
+
+    <!-- إشعار عائم -->
+    <div id="toast" class="toast" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toastText">تم التحديث بنجاح</span>
+    </div>
+
+    <script>
+        /**
+         * رابط Google Apps Script Web App
+         */
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8taThvEdEnYZLEmhHxlMS7oI-mztcjHfc6ED6kkIN9TD-3X3_66y6EN05drD0JGo/exec";
+
+        // حالة التطبيق
+        let applicants = [];
+        let activeStatusFilter = "all";
+        let activeYearFilter = "all";
+        let searchQuery = "";
+        let isLoading = false;
+
+        // عناصر الواجهة
+        const refreshBtn = document.getElementById("refreshBtn");
+        const refreshIcon = document.getElementById("refreshIcon");
+        const retryBtn = document.getElementById("retryBtn");
+        const errorBanner = document.getElementById("errorBanner");
+        const errorMessage = document.getElementById("errorMessage");
+        const applicantsGrid = document.getElementById("applicantsGrid");
+        const searchInput = document.getElementById("searchInput");
+        const yearFilter = document.getElementById("yearFilter");
+        const statusPills = document.querySelectorAll(".pill");
+        const toastEl = document.getElementById("toast");
+        const toastText = document.getElementById("toastText");
+
+        const kpiTotal = document.getElementById("kpiTotal");
+        const kpiAccepted = document.getElementById("kpiAccepted");
+        const kpiRejected = document.getElementById("kpiRejected");
+        const kpiPending = document.getElementById("kpiPending");
+
+        // حماية النص من حقن HTML
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        // تنسيق رقم الهاتف المصري لصيغة واتساب الدولية
+        function formatEgyptianPhone(rawPhone) {
+            let digits = String(rawPhone ?? "").replace(/\D/g, "");
+            if (digits.startsWith("01")) {
+                digits = "2" + digits;
+            } else if (digits.startsWith("1") && digits.length === 10) {
+                digits = "20" + digits;
+            }
+            return digits;
+        }
+
+        // بناء رابط مراسلة واتساب مع رسالة القبول الجاهزة
+        function buildWhatsAppUrl(applicant) {
+            const phone = formatEgyptianPhone(applicant.phone);
+            const name = applicant.name || "بشمهندس";
+            const refId = applicant.refId || "";
+            const message =
+                `أهلاً ${name}،\n` +
+                `نبارك لك قبولك في أسرة CORE (Community Of Research and Engineering) - كلية الهندسة جامعة المنوفية.\n` +
+                (refId ? `رقم طلبك: ${refId}\n` : "") +
+                `سيتم التواصل معك قريباً بتفاصيل أول اجتماع.`;
+            return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        }
+
+        // إظهار إشعار سريع
+        let toastTimer = null;
+        function showToast(text) {
+            toastText.textContent = text;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove("show");
+            }, 2600);
+        }
+
+        // عرض هيكل التحميل (Skeleton)
+        function renderSkeletons() {
+            const cards = Array.from({ length: 4 }).map(() => `
+                <div class="glass-card skeleton-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div class="skel" style="width:55%;height:22px;"></div>
+                        <div class="skel" style="width:88px;height:26px;border-radius:999px;"></div>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <div class="skel" style="width:90px;height:26px;"></div>
+                        <div class="skel" style="width:120px;height:26px;"></div>
+                        <div class="skel" style="width:110px;height:26px;"></div>
+                    </div>
+                    <div class="skel" style="width:100%;height:68px;border-radius:12px;"></div>
+                    <div class="skel" style="width:100%;height:68px;border-radius:12px;"></div>
+                    <div style="display:flex;gap:10px;">
+                        <div class="skel" style="flex:1;height:38px;"></div>
+                        <div class="skel" style="flex:1;height:38px;"></div>
+                        <div class="skel" style="flex:1;height:38px;"></div>
+                    </div>
+                </div>
+            `).join("");
+            applicantsGrid.innerHTML = cards;
+        }
+
+        // تحديث أرقام المؤشرات (KPIs)
+        function updateKPIs() {
+            const total = applicants.length;
+            let accepted = 0;
+            let rejected = 0;
+            let pending = 0;
+
+            applicants.forEach(item => {
+                const st = (item.status || "قيد المراجعة").trim();
+                if (st === "مقبول") accepted++;
+                else if (st === "مرفوض") rejected++;
+                else pending++;
+            });
+
+            kpiTotal.textContent = total;
+            kpiAccepted.textContent = accepted;
+            kpiRejected.textContent = rejected;
+            kpiPending.textContent = pending;
+        }
+
+        // إرجاع كلاس شارة الحالة
+        function getStatusClass(status) {
+            if (status === "مقبول") return "status-accepted";
+            if (status === "مرفوض") return "status-rejected";
+            return "status-pending";
+        }
+
+        // رسم كروت المتقدمين بعد التصفية
+        function renderApplicants() {
+            const query = searchQuery.trim().toLowerCase();
+
+            const filtered = applicants.filter(item => {
+                const status = (item.status || "قيد المراجعة").trim();
+                const matchesStatus = activeStatusFilter === "all" || status === activeStatusFilter;
+                const matchesYear = activeYearFilter === "all" || String(item.year || "").trim() === activeYearFilter;
+
+                if (!matchesStatus || !matchesYear) return false;
+
+                if (!query) return true;
+                const haystack = [
+                    item.name,
+                    item.phone,
+                    item.email,
+                    item.department,
+                    item.refId
+                ].map(v => String(v || "").toLowerCase()).join(" ");
+
+                return haystack.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                applicantsGrid.innerHTML = `
+                    <div class="glass-card empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <div class="empty-title">لا توجد طلبات مطابقة</div>
+                        <p class="empty-desc">
+                            ${applicants.length === 0
+                                ? "لم يتم تسجيل أي طلبات حتى الآن، أو اضغط تحديث البيانات للمحاولة مجدداً."
+                                : "جرّب تغيير كلمات البحث أو الفلاتر لعرض طلبات أخرى."}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            applicantsGrid.innerHTML = filtered.map(item => {
+                const status = (item.status || "قيد المراجعة").trim();
+                const hasExp = String(item.hasExperience || "").trim() === "نعم";
+                const activitiesText = item.activities
+                    ? escapeHtml(item.activities)
+                    : (hasExp ? "لم يتم إضافة تفاصيل إضافية." : "لا توجد مشاركات سابقة مسجلة.");
+                const motivationText = item.motivation
+                    ? escapeHtml(item.motivation)
+                    : "لم يتم إدخال إجابة.";
+                const waUrl = buildWhatsAppUrl(item);
+
+                return `
+                    <article class="glass-card applicant-card" data-ref="${escapeHtml(item.refId)}">
+                        <div class="card-top">
+                            <div>
+                                <h2 class="applicant-name">${escapeHtml(item.name || "بدون اسم")}</h2>
+                                <span class="ref-badge">${escapeHtml(item.refId || "CORE-2026")}</span>
+                            </div>
+                            <span class="status-badge ${getStatusClass(status)}">${escapeHtml(status)}</span>
+                        </div>
+
+                        <div class="meta-grid">
+                            <span class="meta-chip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                </svg>
+                                ${escapeHtml(item.year || "-")}
+                            </span>
+                            <span class="meta-chip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                </svg>
+                                ${escapeHtml(item.department || "-")}
+                            </span>
+                            <span class="meta-chip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                ${escapeHtml(item.hours || "-")}
+                            </span>
+                            <span class="meta-chip" dir="ltr">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                                ${escapeHtml(item.phone || "-")}
+                            </span>
+                            <span class="meta-chip" dir="ltr">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                                ${escapeHtml(item.email || "-")}
+                            </span>
+                        </div>
+
+                        <div class="info-block">
+                            <div class="info-title">
+                                <span>الأنشطة والخبرات السابقة</span>
+                                <span class="exp-tag ${hasExp ? "exp-yes" : "exp-no"}">${hasExp ? "لديه خبرة" : "بدون خبرة سابقة"}</span>
+                            </div>
+                            <div class="info-text">${activitiesText}</div>
+                        </div>
+
+                        <div class="info-block">
+                            <div class="info-title">
+                                <span>سبب الانضمام إلى CORE</span>
+                            </div>
+                            <div class="info-text">${motivationText}</div>
+                        </div>
+
+                        <div class="card-actions">
+                            <button type="button" class="btn btn-accept" data-action="accept" data-ref="${escapeHtml(item.refId)}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>قبول</span>
+                            </button>
+
+                            <button type="button" class="btn btn-reject" data-action="reject" data-ref="${escapeHtml(item.refId)}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                                <span>رفض</span>
+                            </button>
+
+                            <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                                <span>مراسلة واتساب</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // جلب البيانات من Google Apps Script عبر GET
+        async function fetchApplicants() {
+            if (isLoading) return;
+            isLoading = true;
+            refreshBtn.disabled = true;
+            refreshIcon.classList.add("spin");
+            errorBanner.classList.remove("visible");
+            renderSkeletons();
+
+            try {
+                const response = await fetch(SCRIPT_URL, { method: "GET" });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const payload = await response.json();
+                if (!payload || payload.status !== "success" || !Array.isArray(payload.data)) {
+                    throw new Error("صيغة الاستجابة غير متوقعة من السيرفر");
+                }
+
+                applicants = payload.data;
+                updateKPIs();
+                renderApplicants();
+            } catch (err) {
+                console.error("Fetch error:", err);
+                errorBanner.classList.add("visible");
+                errorMessage.textContent =
+                    "تعذر قراءة البيانات من Google Apps Script. تأكد من تحديث الكود بدالة doGet وعمل Deploy جديد بصلاحية Anyone، ثم اضغط إعادة المحاولة.";
+                applicantsGrid.innerHTML = "";
+                renderApplicants();
+            } finally {
+                isLoading = false;
+                refreshBtn.disabled = false;
+                refreshIcon.classList.remove("spin");
+            }
+        }
+
+        // تحديث حالة المتقدم (قبول / رفض) بشكل فوري متفائل وإرسال POST
+        async function updateApplicantStatus(refId, newStatus) {
+            const target = applicants.find(a => String(a.refId) === String(refId));
+            if (!target) return;
+
+            target.status = newStatus;
+            updateKPIs();
+            renderApplicants();
+            showToast(`تم تحديث حالة ${target.name || refId} إلى "${newStatus}"`);
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain" },
+                    body: JSON.stringify({
+                        action: "updateStatus",
+                        refId: target.refId,
+                        status: newStatus
+                    })
+                });
+            } catch (err) {
+                console.error("Status update error:", err);
+                showToast("تم التحديث في الواجهة، لكن تعذر الإرسال للشيت. تحقق من الاتصال.");
+            }
+        }
+
+        // ربط الأحداث
+        refreshBtn.addEventListener("click", fetchApplicants);
+        retryBtn.addEventListener("click", fetchApplicants);
+
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderApplicants();
+        });
+
+        yearFilter.addEventListener("change", (e) => {
+            activeYearFilter = e.target.value;
+            renderApplicants();
+        });
+
+        statusPills.forEach(pill => {
+            pill.addEventListener("click", () => {
+                statusPills.forEach(p => p.classList.remove("active"));
+                pill.classList.add("active");
+                activeStatusFilter = pill.dataset.status;
+                renderApplicants();
+            });
+        });
+
+        applicantsGrid.addEventListener("click", (e) => {
+            const btn = e.target.closest("button[data-action]");
+            if (!btn) return;
+            const refId = btn.dataset.ref;
+            const action = btn.dataset.action;
+            if (action === "accept") {
+                updateApplicantStatus(refId, "مقبول");
+            } else if (action === "reject") {
+                updateApplicantStatus(refId, "مرفوض");
+            }
+        });
+
+        // بدء جلب البيانات عند تحميل الصفحة
+        window.addEventListener("DOMContentLoaded", fetchApplicants);
+    </script>
+</body>
+</html>
