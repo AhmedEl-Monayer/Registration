@@ -43,7 +43,6 @@
             line-height: 1.6;
         }
 
-        /* خلفية شبكية هندسية دقيقة */
         .bg-grid {
             position: fixed;
             inset: 0;
@@ -57,7 +56,6 @@
             pointer-events: none;
         }
 
-        /* إضاءات محيطية */
         .ambient-lights {
             position: fixed;
             inset: 0;
@@ -104,7 +102,6 @@
             padding: 24px 16px 64px;
         }
 
-        /* تأثير Liquid Glass */
         .glass-card {
             background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, var(--surface-glass) 55%, rgba(255, 255, 255, 0.02) 100%);
             backdrop-filter: blur(16px);
@@ -114,7 +111,6 @@
             box-shadow: var(--shadow-card);
         }
 
-        /* الترويسة */
         .header {
             display: flex;
             flex-wrap: wrap;
@@ -165,7 +161,6 @@
             margin-top: 2px;
         }
 
-        /* الأزرار العامة */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -214,7 +209,6 @@
             to { transform: rotate(360deg); }
         }
 
-        /* تنبيه الخطأ */
         .alert-banner {
             display: none;
             align-items: flex-start;
@@ -275,7 +269,6 @@
             background: rgba(244, 63, 94, 0.38);
         }
 
-        /* كروت المؤشرات (KPIs) */
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -337,7 +330,6 @@
         .kpi-pending .kpi-value { color: #fcd34d; }
         .kpi-pending .kpi-icon { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
 
-        /* شريط البحث والفلترة */
         .controls-bar {
             padding: 16px 20px;
             margin-bottom: 24px;
@@ -432,7 +424,6 @@
             box-shadow: 0 0 18px -6px rgba(34, 211, 238, 0.5);
         }
 
-        /* شبكة كروت المتقدمين */
         .applicants-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -509,7 +500,6 @@
             color: #fcd34d;
         }
 
-        /* شارات البيانات (Meta) */
         .meta-grid {
             display: flex;
             flex-wrap: wrap;
@@ -535,7 +525,6 @@
             flex-shrink: 0;
         }
 
-        /* أقسام النص (الخبرات والدافع) */
         .info-block {
             background: rgba(6, 9, 19, 0.42);
             border: 1px solid rgba(255, 255, 255, 0.055);
@@ -579,7 +568,6 @@
             line-height: 1.65;
         }
 
-        /* شريط الإجراءات أسفل الكارت */
         .card-actions {
             display: flex;
             flex-wrap: wrap;
@@ -632,7 +620,18 @@
             color: #fff;
         }
 
-        /* حالة الفراغ */
+        .btn-clarify {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.38);
+            color: #7dd3fc;
+        }
+
+        .btn-clarify:hover {
+            background: rgba(56, 189, 248, 0.28);
+            border-color: rgba(56, 189, 248, 0.68);
+            color: #fff;
+        }
+
         .empty-state {
             grid-column: 1 / -1;
             padding: 56px 24px;
@@ -658,7 +657,6 @@
             color: var(--text-secondary);
         }
 
-        /* Skeleton Loading */
         .skeleton-card {
             padding: 20px;
             display: flex;
@@ -678,7 +676,6 @@
             100% { background-position: -200% 0; }
         }
 
-        /* Toast notification */
         .toast {
             position: fixed;
             bottom: 24px;
@@ -713,7 +710,6 @@
             color: var(--cyan);
         }
 
-        /* Responsive */
         @media (max-width: 1024px) {
             .kpi-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -750,9 +746,6 @@
             .card-actions .btn {
                 min-width: calc(50% - 5px);
             }
-            .btn-whatsapp {
-                flex-basis: 100%;
-            }
         }
     </style>
 </head>
@@ -765,7 +758,6 @@
     </div>
 
     <div class="container">
-        <!-- 1. الترويسة -->
         <header class="glass-card header">
             <div class="brand-group">
                 <div class="brand-emblem" aria-hidden="true">
@@ -793,7 +785,6 @@
             </button>
         </header>
 
-        <!-- تنبيه الخطأ في جلب البيانات -->
         <div id="errorBanner" class="alert-banner" role="alert">
             <div class="alert-content">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -811,7 +802,6 @@
             <button id="retryBtn" class="btn btn-retry" type="button">إعادة المحاولة</button>
         </div>
 
-        <!-- 2. كروت الإحصائيات (KPI Summary Cards) -->
         <section class="kpi-grid" aria-label="إحصائيات الطلبات">
             <div class="glass-card kpi-card kpi-total">
                 <div>
@@ -869,7 +859,6 @@
             </div>
         </section>
 
-        <!-- 3. شريط البحث والفلترة -->
         <section class="glass-card controls-bar" aria-label="البحث والتصفية">
             <div class="search-wrap">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -898,11 +887,9 @@
             </div>
         </section>
 
-        <!-- 4. شبكة كروت المتقدمين -->
         <section id="applicantsGrid" class="applicants-grid" aria-live="polite"></section>
     </div>
 
-    <!-- إشعار عائم -->
     <div id="toast" class="toast" role="status">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
@@ -911,19 +898,14 @@
     </div>
 
     <script>
-        /**
-         * رابط Google Apps Script Web App
-         */
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8taThvEdEnYZLEmhHxlMS7oI-mztcjHfc6ED6kkIN9TD-3X3_66y6EN05drD0JGo/exec";
 
-        // حالة التطبيق
         let applicants = [];
         let activeStatusFilter = "all";
         let activeYearFilter = "all";
         let searchQuery = "";
         let isLoading = false;
 
-        // عناصر الواجهة
         const refreshBtn = document.getElementById("refreshBtn");
         const refreshIcon = document.getElementById("refreshIcon");
         const retryBtn = document.getElementById("retryBtn");
@@ -941,7 +923,6 @@
         const kpiRejected = document.getElementById("kpiRejected");
         const kpiPending = document.getElementById("kpiPending");
 
-        // حماية النص من حقن HTML
         function escapeHtml(value) {
             return String(value ?? "")
                 .replace(/&/g, "&amp;")
@@ -951,20 +932,22 @@
                 .replace(/'/g, "&#39;");
         }
 
-        // تنسيق رقم الهاتف المصري لصيغة واتساب الدولية
-        function formatEgyptianPhone(rawPhone) {
+        // تنسيق رقم الهاتف لصيغة واتساب الدولية (يدعم 20 و 966 و 01 و 1)
+        function formatWhatsAppPhone(rawPhone) {
             let digits = String(rawPhone ?? "").replace(/\D/g, "");
-            if (digits.startsWith("01")) {
-                digits = "2" + digits;
-            } else if (digits.startsWith("1") && digits.length === 10) {
-                digits = "20" + digits;
+            if (digits.startsWith("20") || digits.startsWith("966")) {
+                return digits;
+            } else if (digits.startsWith("1")) {
+                return "20" + digits;
+            } else if (digits.startsWith("0")) {
+                return "2" + digits;
             }
             return digits;
         }
 
-        // بناء رابط مراسلة واتساب مع رسالة القبول الجاهزة
+        // رابط رسالة القبول على واتساب
         function buildWhatsAppUrl(applicant) {
-            const phone = formatEgyptianPhone(applicant.phone);
+            const phone = formatWhatsAppPhone(applicant.phone);
             const name = applicant.name || "بشمهندس";
             const refId = applicant.refId || "";
             const message =
@@ -975,7 +958,27 @@
             return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         }
 
-        // إظهار إشعار سريع
+        // رابط رسالة التوضيح الرسمية على واتساب
+        function buildClarificationUrl(applicant) {
+            const phone = formatWhatsAppPhone(applicant.phone);
+            const message =
+`السلام عليكم يا بشمهندس
+
+بخصوص أي معلومات غير دقيقة اتداولت مؤخراً، حابين نوضح لكم الصورة الصحيحة عن أسرة CORE (Community Of Research and Engineering) — كلية الهندسة جامعة المنوفية:
+
+هدفنا الأساسي في CORE هو تأهيل الطلاب للمشاركة الفعالة في المسابقات الهندسية والعلمية، سواء بشكل فردي أو كفريق واحد (Team).
+
+بنشتغل بشكل عملي من خلال سيشنز وتاسكات بنركز فيها على المهارات الأساسية اللي أي متسابق بيحتاجها، ومنها:
+- Research Skills (مهارات البحث العلمي)
+- Problem Solving (التفكير وحل المشكلات)
+- Presentation Skills (مهارات العرض والتقديم)
+- ومهارات تقنية وعملية مرتبطة بالمسابقات.
+
+أي تفاصيل رسمية هتوصلكم منا مباشرة هنا فقط. ولو عندك أي استفسار، أنا موجود للرد عليك.
+Eng. Ahmed Mohamed`;
+            return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        }
+
         let toastTimer = null;
         function showToast(text) {
             toastText.textContent = text;
@@ -986,7 +989,6 @@
             }, 2600);
         }
 
-        // عرض هيكل التحميل (Skeleton)
         function renderSkeletons() {
             const cards = Array.from({ length: 4 }).map(() => `
                 <div class="glass-card skeleton-card">
@@ -1011,7 +1013,6 @@
             applicantsGrid.innerHTML = cards;
         }
 
-        // تحديث أرقام المؤشرات (KPIs)
         function updateKPIs() {
             const total = applicants.length;
             let accepted = 0;
@@ -1031,14 +1032,12 @@
             kpiPending.textContent = pending;
         }
 
-        // إرجاع كلاس شارة الحالة
         function getStatusClass(status) {
             if (status === "مقبول") return "status-accepted";
             if (status === "مرفوض") return "status-rejected";
             return "status-pending";
         }
 
-        // رسم كروت المتقدمين بعد التصفية
         function renderApplicants() {
             const query = searchQuery.trim().toLowerCase();
 
@@ -1089,6 +1088,7 @@
                     ? escapeHtml(item.motivation)
                     : "لم يتم إدخال إجابة.";
                 const waUrl = buildWhatsAppUrl(item);
+                const clarifyUrl = buildClarificationUrl(item);
 
                 return `
                     <article class="glass-card applicant-card" data-ref="${escapeHtml(item.refId)}">
@@ -1174,13 +1174,21 @@
                                 </svg>
                                 <span>مراسلة واتساب</span>
                             </a>
+
+                            <a class="btn btn-clarify" href="${clarifyUrl}" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                                <span>إرسال توضيح</span>
+                            </a>
                         </div>
                     </article>
                 `;
             }).join("");
         }
 
-        // جلب البيانات من Google Apps Script عبر GET
         async function fetchApplicants() {
             if (isLoading) return;
             isLoading = true;
@@ -1216,7 +1224,6 @@
             }
         }
 
-        // تحديث حالة المتقدم (قبول / رفض) بشكل فوري متفائل وإرسال POST
         async function updateApplicantStatus(refId, newStatus) {
             const target = applicants.find(a => String(a.refId) === String(refId));
             if (!target) return;
@@ -1243,7 +1250,6 @@
             }
         }
 
-        // ربط الأحداث
         refreshBtn.addEventListener("click", fetchApplicants);
         retryBtn.addEventListener("click", fetchApplicants);
 
@@ -1278,7 +1284,6 @@
             }
         });
 
-        // بدء جلب البيانات عند تحميل الصفحة
         window.addEventListener("DOMContentLoaded", fetchApplicants);
     </script>
 </body>
